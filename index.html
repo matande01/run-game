@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>בריחה מהשירותים</title>
+<meta name="description" content="עוד חרדה לאוסף: המוח בורח מחולדת האסלה. קופצים, מחליקים ולא נתפסים.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#f98f7e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="בריחה מהשירותים">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+:root{--bg:#c4523f;--hot:#e2503f}
+#top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}#nums{flex:1;text-align:center;padding-inline-start:0}#score{font-size:36px}#dist{color:#fff;font-weight:700;font-size:15px;text-shadow:0 1px 3px #000c}
+#left{width:84px;display:grid;gap:5px;justify-items:end}#purseb{background:var(--cream);border:3px solid var(--ink);border-radius:12px;padding:1px 8px;font-size:15px}#mult{background:#a855f7;color:#fff;border:3px solid var(--ink);border-radius:12px;padding:0 9px;font-weight:900;direction:ltr}#right{width:84px}
+#anxb{position:relative;height:21px;border:4px solid var(--ink);border-radius:13px;background:#2b1a22;margin:7px auto 0;max-width:270px;overflow:hidden}#anx{display:block;height:100%;width:0;background:linear-gradient(270deg,#ffb02e,#ef3b2f);transition:width .2s}#anxb span{position:absolute;inset:0;color:#fff;font-weight:700;font-size:13px;line-height:13px;text-align:center;text-shadow:0 1px 2px #000}#anxb.hot{animation:th .28s infinite alternate}@keyframes th{to{transform:translateX(3px)}}
+#word{display:flex;gap:4px;justify-content:center;margin-top:6px}#word b{width:27px;height:27px;border-radius:8px;border:3px solid var(--ink);background:#0006;color:#fff8;font-weight:900;font-size:16px;line-height:20px;text-align:center}#word .f{background:var(--yel);color:var(--ink)}
+#pw{position:absolute;inset-inline-start:12px;top:calc(var(--top) + 118px);display:grid;gap:7px}#pw li{width:52px;background:var(--cream);border:3px solid var(--ink);border-radius:13px;padding:3px}#pw canvas{width:40px;height:40px;display:block;margin:auto}#pw span{display:block;height:7px;border-radius:5px;background:#0003;overflow:hidden}#pw i{display:block;height:100%;background:#37b48a}
+#hint{position:absolute;top:38%;left:0;right:0;width:fit-content;max-width:86%;margin:auto;background:#1a1014e0;color:#fff;border-radius:18px;padding:12px 20px;font-weight:900;font-size:21px;text-align:center;pointer-events:none;opacity:0;transition:opacity .15s}#hint.on{opacity:1}
+#talk{bottom:calc(var(--bot) + 14px)}#toast{top:calc(var(--top) + 142px)}
+#overpic{width:88px;height:88px;display:block;margin:0 auto -6px}.facts .coin{font-size:19px}
+@media(prefers-reduced-motion:reduce){#anxb.hot{animation:none}}
+</style>
+</head>
+<body>
+<div id="app">
+<canvas id="c" aria-label="משחק ריצה: מחליקים לצדדים, למעלה לקפיצה, למטה להחלקה"></canvas>
+<div id="hud"><div id="top"><div id="right"><button id="pauseb" class="sq" aria-label="הפסקה"><svg viewBox="0 0 20 20"><rect x="3" y="2" width="5" height="16" rx="1.5"/><rect x="12" y="2" width="5" height="16" rx="1.5"/></svg></button></div><div id="nums"><div id="score" class="stroke" dir="ltr">0</div><div id="dist"></div></div><div id="left"><div id="purseb" class="coin"><span id="coins">0</span></div><div id="mult">x1</div></div></div><div id="anxb"><i id="anx"></i><span>חרדה</span></div><div id="word"></div><ul id="pw"></ul></div>
+<div id="hint"></div>
+<div id="menu" class="ov"><header><span class="tag">עוד חרדה לאוסף</span><h1>בריחה<br>מהשירותים</h1><p id="record" class="sub"></p></header><div class="btns"><button class="btn" id="go">לברוח</button><div class="three"><button id="daily" style="background:var(--yel)">אתגר יומי<small id="dailyn"></small></button><button id="misb">משימות<small id="misn"></small></button><button id="shopb">חנות<small id="shopn"></small></button></div></div></div>
+<div id="over" class="ov dim"><div class="card"><h2 id="overt"></h2><canvas id="overpic" width="200" height="200"></canvas><div id="final" class="big" dir="ltr"></div><p id="facts" class="facts"></p><p id="overbest"></p><ul class="mis" id="overmis"></ul><div class="btns"><button class="btn gold" id="revive">להמשיך מאותו מקום<small>100 מטבעות, פעם אחת בריצה</small></button><button class="btn" id="again">עוד בריחה</button><div class="two"><button class="btn alt" id="copy">העתקת תוצאה</button><button class="btn alt" id="home">לתפריט</button></div><div id="copybox" hidden></div></div></div></div>
+<div id="pause" class="ov dim"><div class="card"><h2>הפסקה</h2><p>גם החולדה מתנשפת.</p><div class="tog"><button id="t-music">מוזיקה</button><button id="t-voice">קולות</button><button id="t-sfx">אפקטים</button></div><ul class="mis" id="pausemis"></ul><div class="btns"><button class="btn" id="resume">ממשיכים</button><div class="two"><button class="btn alt" id="restart">מהתחלה</button><button class="btn alt" id="quit">לתפריט</button></div></div></div></div>
+<div id="mispage" class="ov page"><div class="head"><h2>משימות</h2><button id="misx">חזרה</button></div><div class="scroll"><p id="misinfo" style="color:#fff;font-weight:700"></p><ul class="mis" id="mislist" style="margin:0"></ul></div></div>
+<div id="shop" class="ov page"><div class="head"><h2>חנות</h2><span class="coin" style="font-size:21px"><span id="purse"></span></span><button id="shopx">חזרה</button></div><div class="scroll"><h3>מי בורח</h3><div class="shop" id="runners"></div><h3>חיזוקים שמחזיקים יותר</h3><ul id="ups" style="display:grid;gap:9px"></ul><h3>כובעים</h3><div class="shop" id="hatlist"></div></div></div>
+<div id="talk"><canvas id="face" width="120" height="120"></canvas><div><div id="who"></div><div id="said"></div></div></div>
+<div id="toast" role="status"></div>
+</div>
+<script src="clips.js"></script><script src="art.js"></script><script src="creatures.js"></script><script src="core.js"></script><script src="track.js"></script><script src="game.js"></script>
+</body>
+</html>
